@@ -1,0 +1,12 @@
+import React from 'react';
+type C = { children?: React.ReactNode };
+export const FileCard = ({ children, lang, dir }: C & { lang?: string; dir?: 'rtl' | 'ltr' }) => <main className="card" lang={lang} dir={dir}>{children}</main>;
+export const Header = ({ title, fact, intro }: { title: string; fact?: string; intro?: string }) => <header className="hdr"><h1>{title}</h1>{fact && <p className="fact">{fact}</p>}{intro && <p>{intro}</p>}</header>;
+export const Group = ({ label, heading, children }: C & { label?: string; heading?: React.ReactNode }) => <section className="grp">{label && <p className="lbl-s">{label}</p>}{heading && heading !== true && <h2>{heading}</h2>}{children}</section>;
+export const Paragraph = ({ children }: C) => <p>{children}</p>;
+export const Caption = ({ children }: C) => <p className="cap">{children}</p>;
+export const Callout = ({ title, children }: C & { title?: string; tone?: string }) => <div className="callout"><strong>{title}</strong><div>{children}</div></div>;
+export const FileButton = ({ variant = 'primary', onClick, children }: C & { variant?: 'primary' | 'secondary'; onClick?: () => void }) => <button type="button" className={'btn ' + variant} onClick={onClick}>{children}</button>;
+export const Rows = ({ children }: C) => <div className="rows">{children}</div>;
+export const Row = ({ number, name, detail }: { number?: number; name: string; detail?: string }) => <div className="row">{number !== undefined && <span className="num">{number}</span>}<div><div className="rn">{name}</div>{detail && <div className="rd">{detail}</div>}</div></div>;
+export const Closing = ({ children }: C) => <footer className="closing">{children}</footer>;
